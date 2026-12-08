@@ -18,10 +18,10 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Invalid recipient email' });
     }
 
-    const host = req.headers.host || "hisense-smart-tv-sa.vercel.app";
+    const host = req.headers.host || "hisense-qled-tv-sa.vercel.app";
     const protocol = req.headers['x-forwarded-proto'] || 'https';
     const isLocal = host.includes('localhost') || host.includes('127.0.0.1');
-    const baseUrl = isLocal ? "https://hisense-smart-tv-sa.vercel.app" : `${protocol}://${host}`;
+    const baseUrl = isLocal ? "https://hisense-qled-tv-sa.vercel.app" : `${protocol}://${host}`;
     const actionBaseUrl = `${protocol}://${host}`;
 
     const orderId = order.order_id || order.orderId || `TAK-${Math.floor(100000 + Math.random() * 900000)}`;

@@ -67,7 +67,7 @@ async function sendMetaCapiEvent(eventName, params = {}) {
     event_name: eventName,
     event_time: Math.floor(Date.now() / 1000),
     event_id: params.eventId || `evt-${Date.now()}-${Math.floor(Math.random() * 100000)}`,
-    event_source_url: params.sourceUrl || 'https://hisense-smart-tv-sa.vercel.app',
+    event_source_url: params.sourceUrl || 'https://hisense-qled-tv-sa.vercel.app',
     action_source: 'website',
     user_data: userData,
     custom_data: {
@@ -103,7 +103,7 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
   const apiKey = getApiKey();
-  const host = req.headers.host || "hisense-smart-tv-sa.vercel.app";
+  const host = req.headers.host || "hisense-qled-tv-sa.vercel.app";
   const protocol = req.headers['x-forwarded-proto'] || 'https';
   const baseUrl = `${protocol}://${host}`;
 
